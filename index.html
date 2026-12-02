@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Créez un plan de prévention et protocole de sécurité clair, prêt à relire et à signer.">
+  <title>PrevExpress HSE — Plan de prévention</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PrevExpress HSE, accueil">
+      <span class="brand-mark" aria-hidden="true">P<span>+</span></span>
+      <span class="brand-copy"><strong>PrevExpress <span>HSE</span></strong><small>La prévention, sans détour.</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="save-status" id="save-status" aria-live="polite"><i></i> Brouillon sauvegardé</span>
+      <button class="button button-quiet" id="load-demo" type="button">✦ Charger un exemple de démonstration</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="demo-banner" id="demo-banner">
+      <p><strong>Mode Démo Gratuit (limité à 1 risque)</strong> — Passez à la Version Pro Illimitée pour débloquer tous les risques et l'export officiel sans filigrane</p>
+      <div class="demo-banner-actions">
+        <button class="button button-secondary" id="activate-license" type="button">Activer ma clé de licence</button>
+        <a class="button button-primary" href="https://prevexpress.gumroad.com/l/beswn" target="_blank" rel="noopener noreferrer">Acheter une licence (149 €)</a>
+      </div>
+    </aside>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ESPACE PRÉVENTION · ÉDITION DE DOCUMENT</p>
+        <h1>Plan de prévention<span class="title-period">.</span></h1>
+        <p class="intro-copy">Formalisez les mesures de prévention de votre intervention et préparez un document clair, prêt à être partagé et signé.</p>
+      </div>
+      <div class="intro-aside"><span class="secure-icon">✓</span><span><strong>Votre document reste privé</strong><small>Enregistré uniquement sur cet appareil</small></span></div>
+    </section>
+
+    <nav class="stepper" aria-label="Étapes du plan de prévention">
+      <button class="step active" type="button" data-go="0"><span class="step-number">01</span><span class="step-copy"><strong>Intervention</strong><small>Informations générales</small></span></button>
+      <span class="step-line"></span>
+      <button class="step" type="button" data-go="1"><span class="step-number">02</span><span class="step-copy"><strong>Co-activité</strong><small>Risques & prévention</small></span></button>
+      <span class="step-line"></span>
+      <button class="step" type="button" data-go="2"><span class="step-number">03</span><span class="step-copy"><strong>Urgences</strong><small>Consignes & briefing</small></span></button>
+      <span class="step-line"></span>
+      <button class="step" type="button" data-go="3"><span class="step-number">04</span><span class="step-copy"><strong>Document</strong><small>Aperçu & export</small></span></button>
+    </nav>
+
+    <form id="prevention-form" novalidate>
+      <section class="wizard-panel active" data-panel="0">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ÉTAPE 01 / 04</p><h2>Décrivez l’intervention</h2><p>Quelques informations pour identifier les entreprises et le périmètre des travaux.</p></div>
+          <span class="heading-index">01</span>
+        </div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-icon">01</span><div><h3>Entreprise utilisatrice</h3><p>Donneur d’ordre et responsable du site d’accueil</p></div></div>
+          <div class="field-grid">
+            <label class="field span-2"><span>Raison sociale <b>*</b></span><input name="userCompany" required placeholder="Ex. Atelier Nord Industrie"></label>
+            <label class="field span-2"><span>Adresse du site</span><input name="userAddress" placeholder="N° et rue, code postal, ville"></label>
+            <label class="field"><span>Contact HSE</span><input name="userContact" placeholder="Nom et prénom"></label>
+            <label class="field"><span>Téléphone du contact</span><input name="userPhone" type="tel" placeholder="+33 6 00 00 00 00"></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-icon">02</span><div><h3>Entreprise extérieure</h3><p>Prestataire et équipe intervenante</p></div></div>
+          <div class="field-grid">
+            <label class="field"><span>Raison sociale <b>*</b></span><input name="contractorCompany" required placeholder="Ex. Maintenance Services"></label>
+            <label class="field"><span>SIRET / Registre du commerce</span><input name="contractorId" placeholder="14 chiffres ou référence RC"></label>
+            <label class="field"><span>Responsable de l’intervention</span><input name="contractorLead" placeholder="Nom et prénom"></label>
+            <label class="field"><span>Nombre d’intervenants</span><input name="workerCount" type="number" min="1" max="100" value="2"></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-icon">03</span><div><h3>Périmètre et planning</h3><p>Définissez la nature, le lieu et la période de l’intervention</p></div></div>
+          <div class="field-grid">
+            <label class="field span-2"><span>Nature des travaux <b>*</b></span><textarea name="workNature" required rows="2" placeholder="Description précise des opérations confiées"></textarea></label>
+            <label class="field span-2"><span>Lieu exact sur site</span><input name="workLocation" placeholder="Bâtiment, atelier, zone, équipement concerné"></label>
+            <label class="field"><span>Date de début</span><input name="startDate" type="date"></label>
+            <label class="field"><span>Date de fin</span><input name="endDate" type="date"></label>
+            <label class="field span-2"><span>Horaires prévus</span><input name="workHours" placeholder="Ex. 08:00 – 16:30, du lundi au vendredi"></label>
+          </div>
+        </div>
+        <div class="panel-footer"><span class="required-note"><b>*</b> Champs obligatoires</span><button class="button button-primary" type="button" data-next>Continuer vers les risques <span>→</span></button></div>
+      </section>
+
+      <section class="wizard-panel" data-panel="1">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ÉTAPE 02 / 04</p><h2>Évaluez la co-activité</h2><p>Sélectionnez les risques présents. Des mesures de prévention vous sont proposées pour chaque situation.</p></div>
+          <span class="heading-index">02</span>
+        </div>
+        <div class="notice"><span>ⓘ</span><p>Les propositions constituent une base à adapter après l’inspection commune préalable et l’analyse réelle des conditions de travail.</p></div>
+        <div id="risk-grid" class="risk-grid"></div>
+        <div id="risk-details" class="risk-details"></div>
+        <div class="panel-footer"><button class="button button-secondary" type="button" data-prev>← Retour</button><button class="button button-primary" type="button" data-next>Continuer vers les urgences <span>→</span></button></div>
+      </section>
+
+      <section class="wizard-panel" data-panel="2">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ÉTAPE 03 / 04</p><h2>Préparez les consignes d’urgence</h2><p>Partagez les informations pratiques et préparez la feuille d’émargement du briefing sécurité.</p></div>
+          <span class="heading-index">03</span>
+        </div>
+        <div class="notice notice-orange"><span>!</span><p>Vérifiez les numéros et emplacements auprès du site avant le début des travaux. Les numéros d’urgence nationaux sont rappelés à titre indicatif.</p></div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-icon">04</span><div><h3>Contacts et moyens de secours</h3><p>À communiquer à chaque intervenant lors de l’accueil sécurité</p></div></div>
+          <div class="field-grid">
+            <label class="field"><span>SAMU</span><input name="emergencySamu" type="tel" placeholder="15"></label>
+            <label class="field"><span>Pompiers</span><input name="emergencyFire" type="tel" placeholder="18"></label>
+            <label class="field"><span>Référent sécurité interne</span><input name="emergencyContact" placeholder="Nom et numéro de téléphone"></label>
+            <label class="field"><span>Point de rassemblement</span><input name="assemblyPoint" placeholder="Ex. Parking visiteurs, portail nord"></label>
+            <label class="field"><span>Trousse de secours</span><input name="firstAid" placeholder="Emplacement / bâtiment"></label>
+            <label class="field"><span>Extincteurs</span><input name="extinguishers" placeholder="Emplacement / type si connu"></label>
+          </div>
+        </div>
+        <div class="briefing-callout"><span class="briefing-icon">☑</span><div><h3>Briefing sécurité de 5 minutes</h3><p>Une feuille d’émargement sera ajoutée automatiquement au document final, avec le nombre de lignes adapté à votre équipe.</p></div><span class="auto-tag">INCLUS</span></div>
+        <div class="panel-footer"><button class="button button-secondary" type="button" data-prev>← Retour</button><button class="button button-primary" type="button" data-next>Générer le document <span>→</span></button></div>
+      </section>
+
+      <section class="wizard-panel" data-panel="3">
+        <div class="panel-heading preview-heading">
+          <div><p class="eyebrow">ÉTAPE 04 / 04</p><h2>Votre plan de prévention</h2><p>Relisez les informations, puis téléchargez ou imprimez le document pour signature.</p></div>
+          <div class="export-actions"><button class="button button-secondary" type="button" id="print-document">Imprimer</button><button class="button button-primary" type="button" id="download-pdf"><span>↓</span> Télécharger en PDF</button></div>
+        </div>
+        <div id="document-preview" class="document-preview"></div>
+        <div class="panel-footer preview-navigation"><button class="button button-secondary" type="button" data-prev>← Modifier les consignes</button><button class="button button-quiet" type="button" data-go="0">Revenir au début ↑</button></div>
+      </section>
+    </form>
+
+    <footer class="app-footer">
+      <strong class="footer-offer">PrevExpress HSE — Licence Pro Illimitée : 149 € TTC (Paiement unique à vie) | Contact support : <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a></strong>
+      <nav class="footer-legal-links" aria-label="Informations légales">
+        <button type="button" data-legal-link="terms" data-legal-title="Conditions Générales de Vente (Terms of Service)">Conditions Générales de Vente (Terms of Service)</button>
+        <button type="button" data-legal-link="privacy" data-legal-title="Politique de Confidentialité (Privacy Policy)">Politique de Confidentialité (Privacy Policy)</button>
+        <button type="button" data-legal-link="refund" data-legal-title="Politique de Remboursement (Refund Policy — Remboursement sous 14 jours)">Politique de Remboursement (Refund Policy — Remboursement sous 14 jours)</button>
+      </nav>
+      <span class="footer-note">Outil d’aide à la préparation · À valider conjointement par les entreprises</span>
+    </footer>
+  </main>
+  <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="legal-dialog-title">
+    <div class="legal-dialog-header">
+      <h2 id="legal-dialog-title"></h2>
+      <button class="dialog-close" id="close-legal-dialog" type="button" aria-label="Fermer">×</button>
+    </div>
+    <div class="legal-dialog-content">
+      <article data-legal-content="terms" hidden>
+        <p class="legal-updated">Informations commerciales de PrevExpress HSE</p>
+        <h3>Vendeur et contact</h3>
+        <p>Le service PrevExpress HSE est édité par Mohamed Megherbi, établi à El Affroun, wilaya de Blida, Algérie. Contact : <a href="mailto:esshsemohamed@gmail.com">esshsemohamed@gmail.com</a>. Le support produit est joignable à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a>. L’adresse postale détaillée et le numéro d’immatriculation ou d’identification fiscale ne sont pas communiqués dans les informations actuellement disponibles.</p>
+        <h3>Produit, prix et commande</h3>
+        <p>La Licence Pro Illimitée est proposée au prix affiché de 149 € TTC, en paiement unique, sans abonnement récurrent. Elle déverrouille les fonctionnalités Pro décrites sur la page du produit, notamment la sélection illimitée des risques et l’export sans filigrane. Le prix total, la devise et les éventuelles taxes applicables sont confirmés sur la page de paiement avant validation de la commande. L’acheteur bénéficie d’une garantie commerciale de remboursement intégral sous 14 jours calendaires à compter de l’achat, selon la Politique de Remboursement.</p>
+        <p>Paddle.com agit comme Merchant of Record (revendeur officiel) : Paddle gère le paiement, la facturation et les demandes relatives à la transaction pour les commandes passées via son parcours de commande. Le prix total, la devise et les taxes applicables sont présentés avant validation ; la confirmation de commande fait foi. Les données de paiement sont traitées par Paddle selon ses propres conditions.</p>
+        <h3>Licence et utilisation</h3>
+        <p>Après achat, l’acheteur reçoit une clé de licence à utiliser pour activer les fonctions Pro. La licence est destinée à l’usage professionnel de l’acheteur ou de son organisation, est personnelle et non transférable, et ne peut être revendue, partagée publiquement ou utilisée pour redistribuer le logiciel. L’utilisateur s’engage à ne pas contourner les contrôles d’accès ni à décompiler le service, sous réserve des droits impératifs prévus par la loi.</p>
+        <p>« À vie » désigne un droit d’utilisation sans échéance ni renouvellement payant pour la version du produit achetée, tant que le service est proposé. Cela ne constitue pas une garantie de mises à jour, d’évolutions ou de disponibilité perpétuelle du service. Les modifications substantielles des conditions ne retirent pas les droits déjà acquis par le consommateur.</p>
+        <h3>Nature du service et responsabilité</h3>
+        <p>PrevExpress HSE est un outil d’aide à la préparation de documents. Ses propositions ne remplacent ni l’inspection préalable, ni l’évaluation des risques réelle, ni les obligations légales, permis, consignes ou validations des entreprises. L’acheteur reste responsable de vérifier, adapter et faire valider les documents avant toute intervention. Les garanties et droits impératifs applicables au consommateur restent inchangés.</p>
+        <h3>Droit applicable et réclamations</h3>
+        <p>Pour toute question ou réclamation, contactez le support à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a>. Les droits impératifs dont bénéficie le consommateur dans son pays de résidence prévalent sur toute stipulation contraire.</p>
+      </article>
+      <article data-legal-content="privacy" hidden>
+        <p class="legal-updated">Données personnelles et confidentialité</p>
+        <h3>Données enregistrées dans votre navigateur</h3>
+        <p>Les informations saisies dans le formulaire et votre état d’activation de licence sont enregistrés localement dans le stockage de votre navigateur (localStorage) afin de restaurer votre brouillon sur cet appareil. Le contenu de vos plans n’est pas envoyé à PrevExpress HSE par l’application. Il peut être supprimé en effaçant les données de site de votre navigateur ; il n’est alors plus récupérable par l’application.</p>
+        <h3>Prestataires tiers</h3>
+        <p>Lors de l’activation, la clé saisie est transmise à l’API de Gumroad pour vérifier la licence. Ne saisissez pas dans le formulaire d’informations sensibles qui ne sont pas nécessaires à cette vérification. Pour un achat passé via le parcours de commande Paddle, Paddle.com agit comme Merchant of Record et traite les données nécessaires au paiement, à la facturation et au suivi de la commande selon sa propre politique de confidentialité. Ces données de transaction ne sont pas enregistrées par l’application.</p>
+        <p>La page charge également des ressources techniques tierces nécessaires à son affichage ou à la génération de documents. Le navigateur peut communiquer avec leurs hébergeurs pour les télécharger. L’application n’utilise pas les données du formulaire à des fins publicitaires.</p>
+        <h3>Vos choix et vos droits</h3>
+        <p>Vous pouvez effacer le brouillon en supprimant les données du site dans les paramètres de votre navigateur. Pour toute question relative à la confidentialité ou pour exercer les droits applicables à votre situation, écrivez à <a href="mailto:esshsemohamed@gmail.com">esshsemohamed@gmail.com</a>. Les demandes relatives aux données de paiement doivent être adressées au prestataire qui a traité la commande.</p>
+      </article>
+      <article data-legal-content="refund" hidden>
+        <p class="legal-updated">Garantie commerciale de remboursement — 14 jours</p>
+        <h3>Un remboursement sous 14 jours</h3>
+        <p>Vous pouvez demander le remboursement intégral de votre Licence Pro dans les 14 jours calendaires suivant l’achat, sans avoir à justifier votre décision. Cette garantie s’applique aussi aux achats de contenu ou de service numérique et ne dépend pas de la désactivation préalable de la licence. Elle s’ajoute aux droits légaux dont vous pourriez bénéficier.</p>
+        <h3>Comment faire la demande</h3>
+        <p>Écrivez à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a> dans les 14 jours suivant la commande, en indiquant l’adresse e-mail utilisée lors de l’achat, la date de commande et sa référence si disponible. Pour une commande traitée via Paddle, la demande est transmise à Paddle, Merchant of Record, qui effectue le remboursement sur le moyen de paiement d’origine. Le délai d’apparition dépend de l’établissement bancaire et du prestataire de paiement.</p>
+        <h3>Après remboursement</h3>
+        <p>La licence remboursée ne doit plus être utilisée. Son activation Pro pourra être désactivée après confirmation du remboursement. Pour toute difficulté, contactez le support à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a>.</p>
+      </article>
+    </div>
+  </dialog>
+  <dialog class="license-dialog" id="license-dialog" aria-labelledby="license-title">
+    <form id="license-form">
+      <button class="dialog-close" id="close-license-dialog" type="button" aria-label="Fermer">×</button>
+      <span class="dialog-icon" aria-hidden="true">✦</span>
+      <p class="eyebrow">PREVEXPRESS HSE · VERSION PRO</p>
+      <h2 id="license-title">Activer votre Licence Pro</h2>
+      <p class="license-description" id="license-description">Saisissez la clé de licence reçue après votre achat pour débloquer tous les risques et l’export sans filigrane.</p>
+      <label class="field license-key-field"><span>Clé de licence</span><input id="license-key" name="licenseKey" type="text" autocomplete="off" placeholder="Saisissez votre clé Gumroad" required></label>
+      <p class="license-feedback" id="license-feedback" aria-live="polite"></p>
+      <button class="button button-primary license-submit" id="verify-license" type="submit">Vérifier et débloquer</button>
+      <a class="license-buy-link" href="https://prevexpress.gumroad.com/l/beswn" target="_blank" rel="noopener noreferrer">Acheter une licence Pro (149 €) ↗</a>
+    </form>
+  </dialog>
+  <script src="data-risques.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
