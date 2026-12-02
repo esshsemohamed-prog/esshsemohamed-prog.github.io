@@ -1,21 +1,12 @@
 (function () {
   "use strict";
 
-  Paddle.Initialize({
-    token: 'live_9d928e16d6570d282df70076fbb',
-    eventCallback: function (data) {
-      if (data.name === 'checkout.completed') {
-        localStorage.setItem('prevexpress_pro_unlocked', 'true');
-        alert('Paiement validé ! Votre Licence Pro PrevExpress HSE est activée.');
-        location.reload();
-      }
-    }
-  });
-
   var STORAGE_KEY = "prevexpress-hse-draft-v1";
   var LICENSE_STORAGE_KEY = "prevexpress_pro_unlocked";
+  var LICENSE_KEY_STORAGE_KEY = "prevexpress_license_key";
   var GUMROAD_PRODUCT_ID = "beswn";
   var DEMO_MASTER_KEY = "PREV-DEMO-MASTER-2026";
+  var LICENSE_CODE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   var form = document.getElementById("prevention-form");
   var riskGrid = document.getElementById("risk-grid");
   var riskDetails = document.getElementById("risk-details");
@@ -28,6 +19,9 @@
   var licenseFeedback = document.getElementById("license-feedback");
   var licenseDescription = document.getElementById("license-description");
   var verifyLicenseButton = document.getElementById("verify-license");
+  var purchaseConfirmationDialog = document.getElementById("purchase-confirmation-dialog");
+  var purchaseLicenseKey = document.getElementById("purchase-license-key");
+  var purchaseStorageNotice = document.getElementById("purchase-storage-notice");
   var legalDialog = document.getElementById("legal-dialog");
   var legalDialogTitle = document.getElementById("legal-dialog-title");
   var activeStep = 0;
@@ -46,6 +40,54 @@
       console.error("Impossible de lire le statut de licence PrevExpress HSE.", error);
       return false;
     }
+  }
+
+  function calculateLicenseChecksum(code) {
+    var checksum = 0;
+    for (var index = 0; index < code.length; index += 1) {
+      checksum = (checksum * 37 + code.charCodeAt(index) * (index + 1)) % 10000;
+    }
+    return ("0000" + checksum).slice(-4);
+  }
+
+  function isPersonalLicenseKey(key) {
+    var match = /^PREV-PRO-([A-Z0-9]{4})-(\d{4})$/.exec(key.toUpperCase());
+    return Boolean(match && match[2] === calculateLicenseChecksum(match[1]));
+  }
+
+  function generateLicenseKey() {
+    var randomValues = new Uint32Array(4);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(randomValues);
+    } else {
+      for (var index = 0; index < randomValues.length; index += 1) {
+        randomValues[index] = Math.floor(Math.random() * 4294967296);
+      }
+    }
+
+    var code = "";
+    for (var characterIndex = 0; characterIndex < randomValues.length; characterIndex += 1) {
+      code += LICENSE_CODE_ALPHABET.charAt(randomValues[characterIndex] % LICENSE_CODE_ALPHABET.length);
+    }
+    return "PREV-PRO-" + code + "-" + calculateLicenseChecksum(code);
+  }
+
+  function handleCheckoutCompleted() {
+    var licenseKey = generateLicenseKey();
+    var stored = true;
+    try {
+      localStorage.setItem(LICENSE_KEY_STORAGE_KEY, licenseKey);
+      localStorage.setItem(LICENSE_STORAGE_KEY, "true");
+    } catch (error) {
+      stored = false;
+      console.error("Impossible d’enregistrer la clé de licence PrevExpress HSE.", error);
+    }
+
+    isProUnlocked = true;
+    updateLicenseUI();
+    purchaseLicenseKey.textContent = licenseKey;
+    purchaseStorageNotice.hidden = stored;
+    if (!purchaseConfirmationDialog.open) purchaseConfirmationDialog.showModal();
   }
 
   function escapeHtml(value) {
@@ -198,8 +240,9 @@
     if (type) licenseFeedback.classList.add(type);
   }
 
-  function activateProLicense() {
+  function activateProLicense(licenseKey) {
     try {
+      localStorage.setItem(LICENSE_KEY_STORAGE_KEY, licenseKey);
       localStorage.setItem(LICENSE_STORAGE_KEY, "true");
     } catch (error) {
       console.error("Impossible d’enregistrer la licence PrevExpress HSE.", error);
@@ -330,6 +373,37 @@
   licenseDialog.addEventListener("click", function (event) {
     if (event.target === licenseDialog) licenseDialog.close();
   });
+  document.getElementById("copy-purchase-license").addEventListener("click", function () {
+    var copyButton = this;
+    function showCopyResult(success) {
+      copyButton.textContent = success ? "Clé copiée !" : "Copie impossible — sélectionnez la clé";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(purchaseLicenseKey.textContent).then(function () {
+        showCopyResult(true);
+      }).catch(function (error) {
+        console.error("Impossible de copier la clé de licence.", error);
+        showCopyResult(false);
+      });
+      return;
+    }
+    var selection = window.getSelection();
+    var range = document.createRange();
+    range.selectNodeContents(purchaseLicenseKey);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showCopyResult(document.execCommand("copy"));
+    selection.removeAllRanges();
+  });
+  document.getElementById("start-pro").addEventListener("click", function () {
+    purchaseConfirmationDialog.close();
+  });
+  document.getElementById("close-purchase-confirmation").addEventListener("click", function () {
+    purchaseConfirmationDialog.close();
+  });
+  purchaseConfirmationDialog.addEventListener("click", function (event) {
+    if (event.target === purchaseConfirmationDialog) purchaseConfirmationDialog.close();
+  });
   document.querySelectorAll("[data-legal-link]").forEach(function (button) {
     button.addEventListener("click", function () {
       var selectedPolicy = button.dataset.legalLink;
@@ -348,7 +422,7 @@
   });
   licenseForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    var licenseKey = licenseKeyInput.value.trim();
+    var licenseKey = licenseKeyInput.value.trim().toUpperCase();
     if (!licenseKey) {
       showLicenseFeedback("Saisissez votre clé de licence.", "error");
       licenseKeyInput.focus();
@@ -357,9 +431,9 @@
 
     verifyLicenseButton.disabled = true;
     verifyLicenseButton.textContent = "Vérification…";
-    showLicenseFeedback("Vérification de la clé auprès de Gumroad…");
+    showLicenseFeedback("Vérification de votre clé de licence…");
 
-    var verification = licenseKey === DEMO_MASTER_KEY
+    var verification = licenseKey === DEMO_MASTER_KEY || isPersonalLicenseKey(licenseKey)
       ? Promise.resolve({ success: true })
       : fetch("https://api.gumroad.com/v2/licenses/verify", {
         method: "POST",
@@ -378,7 +452,7 @@
 
     verification.then(function (result) {
       if (result.success === true) {
-        activateProLicense();
+        activateProLicense(licenseKey);
         return;
       }
       showLicenseFeedback(result.message || "Clé invalide ou non associée à ce produit. Vérifiez votre clé et réessayez.", "error");
@@ -402,5 +476,12 @@
     document.title = "Plan_Prevention_" + companyName + "_" + date;
     window.print();
     document.title = originalTitle;
+  });
+
+  Paddle.Initialize({
+    token: 'live_9d928e16d6570d282df70076fbb',
+    eventCallback: function (data) {
+      if (data && data.name === "checkout.completed") handleCheckoutCompleted();
+    }
   });
 }());
