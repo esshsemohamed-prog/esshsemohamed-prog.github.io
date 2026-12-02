@@ -162,9 +162,9 @@
       <article data-legal-content="privacy" hidden>
         <p class="legal-updated">Données personnelles et confidentialité</p>
         <h3>Données enregistrées dans votre navigateur</h3>
-        <p>Les informations saisies dans le formulaire et votre état d’activation de licence sont enregistrés localement dans le stockage de votre navigateur (localStorage) afin de restaurer votre brouillon sur cet appareil. Le contenu de vos plans n’est pas envoyé à PrevExpress HSE par l’application. Il peut être supprimé en effaçant les données de site de votre navigateur ; il n’est alors plus récupérable par l’application.</p>
+        <p>Les informations saisies dans le formulaire, votre état d’activation et votre clé personnelle PrevExpress sont enregistrés localement dans le stockage de votre navigateur (localStorage) afin de restaurer votre brouillon et votre activation sur cet appareil. Le contenu de vos plans n’est pas envoyé à PrevExpress HSE par l’application. Ces données locales peuvent être supprimées en effaçant les données de site de votre navigateur ; la clé reste nécessaire pour réactiver la licence sur un autre poste.</p>
         <h3>Prestataires tiers</h3>
-        <p>Lors de l’activation, la clé saisie est transmise à l’API de Gumroad pour vérifier la licence. Ne saisissez pas dans le formulaire d’informations sensibles qui ne sont pas nécessaires à cette vérification. Pour un achat passé via le parcours de commande Paddle, Paddle.com agit comme Merchant of Record et traite les données nécessaires au paiement, à la facturation et au suivi de la commande selon sa propre politique de confidentialité. Ces données de transaction ne sont pas enregistrées par l’application.</p>
+        <p>Les clés Gumroad sont transmises à l’API de Gumroad pour vérifier la licence. Les clés personnelles PrevExpress, générées après un achat Paddle, sont vérifiées localement par l’application et ne sont pas envoyées à PrevExpress HSE ni à Gumroad. Ne saisissez pas dans le formulaire d’informations sensibles qui ne sont pas nécessaires à la vérification. Pour un achat passé via le parcours de commande Paddle, Paddle.com agit comme Merchant of Record et traite les données nécessaires au paiement, à la facturation et au suivi de la commande selon sa propre politique de confidentialité. Ces données de transaction ne sont pas enregistrées par l’application.</p>
         <p>La page charge également des ressources techniques tierces nécessaires à son affichage ou à la génération de documents. Le navigateur peut communiquer avec leurs hébergeurs pour les télécharger. L’application n’utilise pas les données du formulaire à des fins publicitaires.</p>
         <h3>Vos choix et vos droits</h3>
         <p>Vous pouvez effacer le brouillon en supprimant les données du site dans les paramètres de votre navigateur. Pour toute question relative à la confidentialité ou pour exercer les droits applicables à votre situation, écrivez à <a href="mailto:esshsemohamed@gmail.com">esshsemohamed@gmail.com</a>. Les demandes relatives aux données de paiement doivent être adressées au prestataire qui a traité la commande.</p>
@@ -192,6 +192,19 @@
       <button class="button button-primary license-submit" id="verify-license" type="submit">Vérifier et débloquer</button>
       <button class="license-buy-link" data-paddle-checkout type="button">Acheter une licence Pro (149 €) ↗</button>
     </form>
+  </dialog>
+  <dialog class="purchase-dialog" id="purchase-confirmation-dialog" aria-labelledby="purchase-title">
+    <button class="dialog-close" id="close-purchase-confirmation" type="button" aria-label="Fermer">×</button>
+    <span class="purchase-dialog-icon" aria-hidden="true">✓</span>
+    <p class="eyebrow">PREVEXPRESS HSE · ACHAT CONFIRMÉ</p>
+    <h2 id="purchase-title">Bienvenue dans la Version Pro !</h2>
+    <p class="purchase-message">Merci pour votre achat ! Votre Licence Pro est active. Conservez précieusement votre clé personnelle pour réactiver le logiciel sur un autre poste :</p>
+    <p class="purchase-license-key" id="purchase-license-key" aria-label="Votre clé personnelle"></p>
+    <p class="purchase-storage-notice" id="purchase-storage-notice" hidden>La clé n’a pas pu être enregistrée dans ce navigateur. Copiez-la maintenant et conservez-la en lieu sûr.</p>
+    <div class="purchase-actions">
+      <button class="button button-secondary" id="copy-purchase-license" type="button">Copier ma clé</button>
+      <button class="button button-primary" id="start-pro" type="button">Commencer à utiliser la Version Pro</button>
+    </div>
   </dialog>
   <script src="data-risques.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
