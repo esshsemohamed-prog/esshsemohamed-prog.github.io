@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root{--navy:#0F172A;--navy-asoft:#1E293B;--orange:#F97316;--orange-dark:#ea580c;--text:#172033;--muted:#64748b;--line:#e2e8f0;--surface:#fff;--canvas:#f5f7fa;--green:#15803d}
+:root{--navy:#0F172A;--navy-soft:#1E293B;--orange:#F97316;--orange-dark:#ea580c;--text:#172033;--muted:#64748b;--line:#e2e8f0;--surface:#fff;--canvas:#f5f7fa;--green:#15803d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit}
